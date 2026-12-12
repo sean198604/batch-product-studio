@@ -128,9 +128,10 @@ uvicorn main:app --host 0.0.0.0 --port 7021 --workers 1
 - `DELETE /api/tasks/{id}`：级联删除该任务下所有图片与文件。
 - `GET /api/tasks/{task_id}/download-zip`：一键打包该任务所有结果图。
 
-### 🎨 前端（深海蓝企业后台 + 玻璃质感）
+### 🎨 前端（Sean & Suzy 极简风格）
 
-- 顶栏 / 卡片 / 弹窗保留 `backdrop-filter` 玻璃质感，主色统一为深海蓝 `#1a365d`，去掉大面积彩色渐变。
+- 白底 `#ffffff` + 雾灰分区 `#f5f5f7` + 墨黑正文 `#24262b` + 1px 细线 `#e2e4e8`；主操作使用蓝色胶囊按钮 `#0071e3`，卡片为白底细边，不使用玻璃模糊与彩色渐变。
+- 选中态统一反白（墨黑实底 + 反色文字）；顶栏 56 px、内容宽 1200 px，支持浅色 / 深色主题与移动端布局。
 - 单页 SPA：登录 / 注册弹窗、批量生成控制台、个人历史（分页 / 删除）、管理员专属统计后台 Tab。
 - 移动端响应式适配（≤768px 自动调整内边距与字号）。
 
@@ -196,7 +197,7 @@ uvicorn main:app --host 0.0.0.0 --port 7021 --workers 1
 
 - **后端**：FastAPI · SQLModel · SQLite (async) · httpx · python-jose · passlib
 - **生图**：Google Gemini API（`gemini-2.5-flash-image` / Imagen 3）
-- **前端**：原生 HTML + CSS（深海蓝企业后台风格 + 玻璃质感，无框架依赖）
+- **前端**：原生 HTML + CSS（Sean & Suzy 极简风格：白底、雾灰、墨黑、蓝色主操作，无框架依赖）
 - **部署**：Docker · docker-compose · Bind Mount 持久化
 
 ---
@@ -245,7 +246,7 @@ Features:
 - **Two modes**: A) one scene per input; B) multi-angle / multi-ratio variants of a single input.
 - **Docker one-liner** + Bind-Mount persistence.
 
-Stack: FastAPI · SQLModel · SQLite · httpx · vanilla HTML/CSS (glassmorphism UI, deep-navy theme).
+Stack: FastAPI · SQLModel · SQLite · httpx · vanilla HTML/CSS (Sean & Suzy minimal UI: white / mist-grey / ink, blue primary actions).
 
 ---
 

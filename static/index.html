@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="glass">
+<html lang="zh-CN" data-theme="sean">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -11,21 +11,13 @@
     (function () {
       try {
         var t = localStorage.getItem("bps_theme");
-        if (t === "clean") {
-          document.documentElement.setAttribute("data-theme", "clean");
-        } else if (t !== "glass") {
-          /* 未显式选择过主题：移动端默认「简洁」主题，桌面默认「液态玻璃」 */
-          var mobile = false;
-          try {
-            mobile = (window.matchMedia && window.matchMedia("(max-width: 768px)").matches)
-                  || (window.innerWidth < 768);
-          } catch (e) {}
-          if (mobile) document.documentElement.setAttribute("data-theme", "clean");
-        }
-      } catch (e) {}
+        document.documentElement.setAttribute("data-theme", t === "sean-dark" ? "sean-dark" : "sean");
+      } catch (e) {
+        document.documentElement.setAttribute("data-theme", "sean");
+      }
     })();
   </script>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2032%2032%27%3E%3Crect%20width%3D%2732%27%20height%3D%2732%27%20rx%3D%277%27%20fill%3D%27%234f6ef7%27%2F%3E%3Ccircle%20cx%3D%2721%27%20cy%3D%2712%27%20r%3D%273.2%27%20fill%3D%27%23fff%27%2F%3E%3Cpath%20d%3D%27M4%2024%20L12.5%2014.5%20L17.5%2019.5%20L21.5%2015%20L28%2024%20Z%27%20fill%3D%27%23fff%27%20opacity%3D%270.95%27%2F%3E%3C%2Fsvg%3E" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2032%2032%27%3E%3Crect%20width%3D%2732%27%20height%3D%2732%27%20rx%3D%277%27%20fill%3D%27%230071e3%27%2F%3E%3Ctext%20x%3D%2716%27%20y%3D%2723%27%20text-anchor%3D%27middle%27%20font-family%3D%27-apple-system%2CSegoe%20UI%2CArial%2Csans-serif%27%20font-size%3D%2720%27%20font-weight%3D%27600%27%20fill%3D%27%23ffffff%27%3ES%3C%2Ftext%3E%3C%2Fsvg%3E" />
   <title>批量产品场景图生成器</title>
   <style>
     /* ====================================================================
@@ -1512,15 +1504,381 @@
       /* 桌面端：纯白/简洁场景上传后不再显示「继续添加」tile（用拖拽区即可） */
       .continue-add { display: none; }
     }
+    /* ====================================================================
+       Sean & Suzy UI 1.0 · 适配层
+       参考 https://www.seans.cc.cd/ 与 sean-ui.css 1.0
+       白底 · 雾灰 · 墨黑 · 1px 细线 · 蓝色主操作 · 选中反白
+       ==================================================================== */
+    html[data-theme^="sean"] {
+      --primary: #0071e3;
+      --primary-dark: #0066cc;
+      --danger: #b32d32;
+      --text-main: #24262b;
+      --text-muted: #626a75;
+      --border: #e2e4e8;
+      --bg: #ffffff;
+
+      --header-h: 56px;
+      --page-max: 1200px;
+
+      --ss-bg: #ffffff;
+      --ss-surface: #f5f5f7;
+      --ss-ink: #24262b;
+      --ss-muted: #74777e;
+      --ss-line: #e2e4e8;
+      --ss-accent: #006acc;
+      --ss-action: #0071e3;
+      --ss-action-hover: #0066cc;
+      --ss-secondary: #626a75;
+      --ss-field-line: #808691;
+      --ss-success: #14694e;
+      --ss-warning: #8a5007;
+      --ss-danger: #b32d32;
+      --ss-font: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+      --spring: cubic-bezier(.22, 1, .36, 1);
+
+      --glass-bg: #ffffff;
+      --glass-bg-strong: #ffffff;
+      --glass-border: #e2e4e8;
+      --glass-shadow: 0 1px 2px rgba(20, 23, 28, .04);
+      --glass-shadow-lg: 0 16px 40px rgba(20, 23, 28, .10);
+    }
+    html[data-theme="sean-dark"] {
+      --primary: #79baff;
+      --primary-dark: #a7d0ff;
+      --danger: #ff9899;
+      --text-main: #f2f3f5;
+      --text-muted: #a2a6ae;
+      --border: #35383f;
+      --bg: #141518;
+
+      --ss-bg: #141518;
+      --ss-surface: #1d1f23;
+      --ss-ink: #f2f3f5;
+      --ss-muted: #a2a6ae;
+      --ss-line: #35383f;
+      --ss-accent: #79baff;
+      --ss-secondary: #a2a6ae;
+      --ss-field-line: #797f8b;
+      --ss-success: #72d5ac;
+      --ss-warning: #ffc16b;
+      --ss-danger: #ff9899;
+
+      --glass-bg: #141518;
+      --glass-bg-strong: #1d1f23;
+      --glass-border: #35383f;
+      --glass-shadow: none;
+      --glass-shadow-lg: 0 16px 40px rgba(0, 0, 0, .5);
+    }
+
+    /* ---- 地基 ---- */
+    html[data-theme^="sean"] body {
+      background: var(--ss-bg);
+      background-image: none;
+      color: var(--ss-ink);
+      font-family: var(--ss-font);
+      font-size: 16px;
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    html[data-theme^="sean"] a { color: var(--ss-accent); text-underline-offset: 4px; }
+    html[data-theme^="sean"] ::selection { background: rgba(0, 113, 227, .16); }
+
+    /* ---- 顶栏 / 品牌 ---- */
+    html[data-theme^="sean"] .top-bar {
+      height: var(--header-h);
+      padding: 0 48px;
+      background: rgba(255, 255, 255, .92);
+      backdrop-filter: blur(20px) saturate(160%);
+      -webkit-backdrop-filter: blur(20px) saturate(160%);
+      border-bottom: 1px solid var(--ss-line);
+      box-shadow: none;
+    }
+    html[data-theme="sean-dark"] .top-bar { background: rgba(20, 21, 24, .93); }
+    html[data-theme^="sean"] .brand-logo {
+      width: 34px; height: 34px; border-radius: 9px;
+      background: var(--ss-action);
+      color: #fff;
+      font-family: var(--ss-font);
+      font-size: 20px; font-weight: 600; letter-spacing: -.5px;
+      box-shadow: none;
+    }
+    html[data-theme^="sean"] .brand-name { font-size: 19px; font-weight: 600; letter-spacing: -.6px; color: var(--ss-ink); }
+    html[data-theme^="sean"] .brand-amp { color: var(--ss-secondary); font-weight: 400; margin: 0 2px; }
+    html[data-theme^="sean"] .brand-sub { font-size: 10px; font-weight: 400; letter-spacing: 1.6px; color: var(--ss-secondary); }
+    html[data-theme^="sean"] .auth-brand-name { font-size: 19px; font-weight: 600; letter-spacing: -.6px; color: var(--ss-ink); }
+    html[data-theme^="sean"] .auth-brand-sub { font-size: 10px; letter-spacing: 1.6px; color: var(--ss-secondary); }
+    html[data-theme^="sean"] .auth-brand .brand-logo { width: 44px; height: 44px; font-size: 24px; border-radius: 12px; }
+
+    /* ---- 顶栏导航（选中反白） ---- */
+    html[data-theme^="sean"] #navTabs { margin-left: 28px; padding: 0; }
+    html[data-theme^="sean"] .nav-slider { display: none !important; }
+    html[data-theme^="sean"] .nav-tab {
+      height: 32px; padding: 0 14px; border-radius: 999px;
+      color: var(--ss-secondary); font-size: 13px; font-weight: 400;
+      transition: background-color 160ms var(--spring), color 160ms var(--spring);
+    }
+    html[data-theme^="sean"] .nav-tab:hover { color: var(--ss-ink); background: var(--ss-surface); }
+    html[data-theme^="sean"] .nav-tab.active { background: var(--ss-ink); color: var(--ss-bg); font-weight: 500; box-shadow: none; }
+    html[data-theme^="sean"] .nav-tab.active .nt-ico { transform: none; }
+
+    /* ---- 顶栏右侧 ---- */
+    html[data-theme^="sean"] .top-user { font-size: 13px; font-weight: 500; color: var(--ss-secondary); }
+    html[data-theme^="sean"] .role-badge {
+      background: transparent; color: var(--ss-secondary); box-shadow: none;
+      border: 1px solid var(--ss-line); font-weight: 500; padding: 2px 8px;
+    }
+    html[data-theme^="sean"] .gh-star {
+      height: 32px; padding: 0 14px; border-radius: 999px;
+      background: var(--ss-bg); color: var(--ss-ink);
+      border: 1px solid var(--ss-line); box-shadow: none;
+      font-size: 13px; font-weight: 500; letter-spacing: 0;
+      transition: background-color 160ms, border-color 160ms;
+    }
+    html[data-theme^="sean"] .gh-star:hover { background: var(--ss-surface); color: var(--ss-ink); transform: none; box-shadow: none; }
+    html[data-theme^="sean"] .theme-toggle {
+      width: 32px; height: 32px; border-radius: 999px;
+      background: var(--ss-bg); color: var(--ss-secondary);
+      border: 1px solid var(--ss-line); box-shadow: none; font-size: 15px;
+    }
+    html[data-theme^="sean"] .theme-toggle:hover { background: var(--ss-surface); transform: none; box-shadow: none; border-color: var(--ss-field-line); }
+    html[data-theme^="sean"] .theme-toggle:active { transform: none; }
+    html[data-theme^="sean"] .topbar-key,
+    html[data-theme^="sean"] .topbar-logout {
+      background: transparent; border-color: var(--ss-line); color: var(--ss-ink); box-shadow: none;
+    }
+
+    /* ---- 布局与标题 ---- */
+    html[data-theme^="sean"] .page-layout { padding-top: var(--header-h); max-width: var(--page-max); }
+    html[data-theme^="sean"] .main-content { padding: 24px 48px 72px; }
+    html[data-theme^="sean"] .view-title { font-size: 28px; font-weight: 600; letter-spacing: -.035em; color: var(--ss-ink); }
+    html[data-theme^="sean"] .view-sub { font-size: 13px; color: var(--ss-secondary); margin-top: 2px; }
+
+    /* ---- 卡片：白底 + 细线，去玻璃与渐变 ---- */
+    html[data-theme^="sean"] .glass-card,
+    html[data-theme^="sean"] .adm-group,
+    html[data-theme^="sean"] .item,
+    html[data-theme^="sean"] .summary-box {
+      background: var(--ss-bg);
+      border: 1px solid var(--ss-line);
+      border-radius: 12px;
+      box-shadow: none;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+    }
+    html[data-theme^="sean"] .glass-card:hover,
+    html[data-theme^="sean"] .item:hover {
+      transform: none;
+      border-color: var(--ss-line);
+      box-shadow: 0 2px 8px rgba(20, 23, 28, .04);
+    }
+    html[data-theme^="sean"] .card-title { font-size: 16px; font-weight: 600; letter-spacing: 0; color: var(--ss-ink); }
+    html[data-theme^="sean"] .card-sub { font-size: 13px; font-weight: 400; color: var(--ss-secondary); line-height: 1.6; }
+    html[data-theme^="sean"] .summary-box { background: var(--ss-surface); border-color: var(--ss-line); }
+    html[data-theme^="sean"] .sum-line { font-size: 13px; color: var(--ss-secondary); }
+    html[data-theme^="sean"] .sum-line b { color: var(--ss-ink); font-weight: 600; }
+    html[data-theme^="sean"] .file-count { font-size: 13px; color: var(--ss-secondary); font-weight: 400; }
+
+    /* ---- 按钮：44px 胶囊 / 蓝色实心 / 次操作细边 ---- */
+    html[data-theme^="sean"] .btn {
+      height: 44px; min-height: 44px; padding: 0 24px;
+      border-radius: 999px; font-size: 15px; font-weight: 500;
+      border: 1px solid transparent; box-shadow: none;
+      transition: background-color 160ms, color 160ms, border-color 160ms, transform 120ms;
+    }
+    html[data-theme^="sean"] .btn-primary { background: var(--ss-action); color: #fff; box-shadow: none; }
+    html[data-theme^="sean"] .btn-primary:hover:not(:disabled) { background: var(--ss-action-hover); transform: none; box-shadow: none; }
+    html[data-theme^="sean"] .btn-primary:active:not(:disabled) { transform: translateY(1px) scale(.985); }
+    html[data-theme^="sean"] .btn-primary:disabled { background: var(--ss-action); opacity: .5; box-shadow: none; }
+    html[data-theme^="sean"] .btn-ghost {
+      background: var(--ss-bg); color: var(--ss-ink);
+      border: 1px solid var(--ss-line); box-shadow: none;
+    }
+    html[data-theme^="sean"] .btn-ghost:hover:not(:disabled) { background: var(--ss-surface); border-color: var(--ss-field-line); color: var(--ss-ink); }
+    html[data-theme^="sean"] .btn-ghost:focus-visible { outline-color: var(--ss-accent); }
+    html[data-theme^="sean"] .btn-danger { background: var(--ss-danger); color: #fff; box-shadow: none; }
+    html[data-theme^="sean"] .btn-danger:hover:not(:disabled) { background: var(--ss-danger); filter: brightness(.94); transform: none; box-shadow: none; }
+    html[data-theme^="sean"] .btn-sm { height: 32px; min-height: 32px; padding: 0 14px; font-size: 13px; }
+
+    /* ---- 表单：14px 标签 / 15px 输入 / 8px 圆角 ---- */
+    html[data-theme^="sean"] input[type=text],
+    html[data-theme^="sean"] input[type=password],
+    html[data-theme^="sean"] input[type=number],
+    html[data-theme^="sean"] input[type=email],
+    html[data-theme^="sean"] input[type=search],
+    html[data-theme^="sean"] textarea,
+    html[data-theme^="sean"] select,
+    html[data-theme^="sean"] .glass-input,
+    html[data-theme^="sean"] .glass-select,
+    html[data-theme^="sean"] .mini-select,
+    html[data-theme^="sean"] .field select {
+      background: var(--ss-bg); color: var(--ss-ink);
+      border: 1px solid var(--ss-field-line); border-radius: 8px;
+      box-shadow: none; min-height: 40px;
+      font-family: var(--ss-font); font-size: 15px;
+      font-variant-numeric: tabular-nums;
+    }
+    html[data-theme^="sean"] input:focus-visible,
+    html[data-theme^="sean"] textarea:focus-visible,
+    html[data-theme^="sean"] select:focus-visible,
+    html[data-theme^="sean"] .glass-input:focus,
+    html[data-theme^="sean"] .glass-select:focus {
+      outline: 2px solid var(--ss-accent); outline-offset: 2px;
+      border-color: var(--ss-accent); box-shadow: none;
+      background: var(--ss-bg);
+    }
+    html[data-theme^="sean"] input::placeholder,
+    html[data-theme^="sean"] textarea::placeholder { color: var(--ss-secondary); opacity: 1; }
+    html[data-theme^="sean"] .form-row > span,
+    html[data-theme^="sean"] .field-label { font-size: 14px; font-weight: 500; color: var(--ss-ink); }
+    html[data-theme^="sean"] .modal-tip,
+    html[data-theme^="sean"] .adv-note { font-size: 13px; color: var(--ss-secondary); }
+    html[data-theme^="sean"] .req { color: var(--ss-danger); font-style: normal; }
+
+    /* ---- 胶囊标签 / 场景控件（选中反白） ---- */
+    html[data-theme^="sean"] .chip {
+      min-height: 32px; padding: 4px 14px; border-radius: 999px;
+      background: var(--ss-bg); border: 1px solid var(--ss-line);
+      color: var(--ss-secondary); font-size: 13px; font-weight: 500;
+      box-shadow: none;
+      transition: background-color 160ms, color 160ms, border-color 160ms;
+    }
+    html[data-theme^="sean"] .chip:hover { background: var(--ss-surface); border-color: var(--ss-field-line); color: var(--ss-ink); transform: none; }
+    html[data-theme^="sean"] .chip.active { background: var(--ss-ink); border-color: var(--ss-ink); color: var(--ss-bg); box-shadow: none; }
+
+    /* ---- 场景卡 / 模型卡（选中反白） ---- */
+    html[data-theme^="sean"] .scene-card {
+      background: var(--ss-bg); border: 1px solid var(--ss-line);
+      border-radius: 12px; box-shadow: none;
+    }
+    html[data-theme^="sean"] .scene-card:hover { border-color: var(--ss-field-line); box-shadow: none; transform: none; }
+    html[data-theme^="sean"] .scene-card.active {
+      background: var(--ss-ink); border-color: var(--ss-ink); color: var(--ss-bg); box-shadow: none;
+    }
+    html[data-theme^="sean"] .scene-card.active .sc-name,
+    html[data-theme^="sean"] .scene-card.active .sc-sum { color: var(--ss-bg); }
+    html[data-theme^="sean"] .scene-card.active .sc-sum { opacity: .78; }
+    html[data-theme^="sean"] .sc-check { background: var(--ss-bg); color: var(--ss-ink); }
+
+    html[data-theme^="sean"] .mcard { background: var(--ss-bg) !important; border: 1px solid var(--ss-line) !important; border-radius: 12px; box-shadow: none !important; }
+    html[data-theme^="sean"] .mcard:hover { background: var(--ss-surface) !important; border-color: var(--ss-field-line) !important; box-shadow: none !important; transform: none !important; }
+    html[data-theme^="sean"] .mcard.active {
+      background: var(--ss-ink) !important; border-color: var(--ss-ink) !important;
+      color: var(--ss-bg) !important; box-shadow: none !important; transform: none !important;
+    }
+    html[data-theme^="sean"] .mcard.active .mc-name { color: var(--ss-bg) !important; }
+    html[data-theme^="sean"] .mcard.active .mc-meta-right { color: var(--ss-bg) !important; opacity: .8; }
+    html[data-theme^="sean"] .mcard.active .mc-avatar { background: rgba(255, 255, 255, .18) !important; box-shadow: none !important; }
+    html[data-theme^="sean"] .mcard.active .mc-check { background: var(--ss-bg) !important; border-color: var(--ss-bg) !important; }
+    html[data-theme^="sean"] .mcard.active .mc-check::after { border-color: var(--ss-ink) !important; }
+    html[data-theme^="sean"] .mc-avatar { box-shadow: none !important; }
+    html[data-theme^="sean"] .mc-name { color: var(--ss-ink); font-weight: 500 !important; }
+    html[data-theme^="sean"] .mc-meta-right { color: var(--ss-secondary); }
+
+    /* ---- 后台侧栏（选中反白） ---- */
+    html[data-theme^="sean"] .adm-nav-item { color: var(--ss-secondary); border-radius: 8px; }
+    html[data-theme^="sean"] .adm-nav-item:hover { background: var(--ss-surface); color: var(--ss-ink); }
+    html[data-theme^="sean"] .adm-nav-item.active { background: var(--ss-ink); color: var(--ss-bg); box-shadow: none; border-color: transparent; }
+    html[data-theme^="sean"] .adm-nav-item.active::before { background: var(--ss-bg); }
+    html[data-theme^="sean"] .adm-group-title { color: var(--ss-secondary); font-size: 11px; font-weight: 500; letter-spacing: 1.2px; }
+
+    /* ---- 表格：14px / 细线行 / 数字等宽 ---- */
+    html[data-theme^="sean"] th { font-weight: 500; font-size: 13px; color: var(--ss-secondary); border-bottom: 1px solid var(--ss-line); }
+    html[data-theme^="sean"] td { font-size: 14px; border-bottom: 1px solid var(--ss-line); }
+    html[data-theme^="sean"] tbody tr:hover { background: var(--ss-surface); }
+    html[data-theme^="sean"] .ss-num,
+    html[data-theme^="sean"] .cell-mono { font-variant-numeric: tabular-nums lining-nums; }
+
+    /* ---- 弹窗 / 登录 ---- */
+    html[data-theme^="sean"] .modal-overlay { background: rgba(20, 23, 28, .5); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+    html[data-theme^="sean"] .modal-card,
+    html[data-theme^="sean"] .auth-card {
+      background: var(--ss-bg); border: 1px solid var(--ss-line);
+      border-radius: 24px; box-shadow: 0 24px 64px rgba(0, 0, 0, .18);
+      backdrop-filter: none; -webkit-backdrop-filter: none;
+    }
+    html[data-theme^="sean"] .modal-tabs { background: transparent; padding: 0; }
+    html[data-theme^="sean"] .modal-tabs button {
+      min-height: 36px; padding: 0 18px; border-radius: 999px;
+      background: var(--ss-bg); color: var(--ss-secondary);
+      border: 1px solid var(--ss-line); font-size: 14px; font-weight: 500; box-shadow: none;
+    }
+    html[data-theme^="sean"] .modal-tabs button.active {
+      background: var(--ss-ink); color: var(--ss-bg); border-color: var(--ss-ink); box-shadow: none;
+    }
+    html[data-theme^="sean"] .auth-msg { font-size: 13px; }
+    html[data-theme^="sean"] .auth-ok { color: var(--ss-success); }
+    html[data-theme^="sean"] .auth-err { color: var(--ss-danger); }
+
+    /* ---- 状态与提示 ---- */
+    html[data-theme^="sean"] .badge { font-size: 11px; font-weight: 500; padding: 2px 8px; border-radius: 999px; }
+    html[data-theme^="sean"] .st-pending { background: var(--ss-surface); color: var(--ss-secondary); }
+    html[data-theme^="sean"] .st-processing { background: rgba(0, 113, 227, .10); color: var(--ss-accent); }
+    html[data-theme^="sean"] .st-completed { background: rgba(20, 105, 78, .10); color: var(--ss-success); }
+    html[data-theme^="sean"] .st-failed { background: rgba(179, 45, 50, .10); color: var(--ss-danger); }
+    html[data-theme^="sean"] .quota-note.warn { background: rgba(138, 80, 7, .08); border-color: rgba(138, 80, 7, .24); color: var(--ss-warning); }
+    html[data-theme^="sean"] .quota-note.ok { background: rgba(20, 105, 78, .08); border-color: rgba(20, 105, 78, .22); color: var(--ss-success); }
+    html[data-theme^="sean"] .placeholder { background: var(--ss-surface); color: var(--ss-secondary); }
+    html[data-theme^="sean"] .pair img,
+    html[data-theme^="sean"] .thumb { background: var(--ss-surface); box-shadow: none; }
+
+    /* ---- 上传区 / 说明条 / 缩略图 / 灯箱 ---- */
+    html[data-theme^="sean"] .drop {
+      background: var(--ss-surface);
+      border: 1px dashed var(--ss-field-line);
+      color: var(--ss-secondary);
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+    }
+    html[data-theme^="sean"] .drop:hover,
+    html[data-theme^="sean"] .drop.dragover {
+      border-color: var(--ss-accent); color: var(--ss-ink);
+      background: var(--ss-surface); transform: none;
+    }
+    html[data-theme^="sean"] .drop strong { color: var(--ss-ink); }
+    html[data-theme^="sean"] .model-desc { background: var(--ss-surface); color: var(--ss-secondary); }
+    html[data-theme^="sean"] .upthumb { background: var(--ss-surface); border-color: var(--ss-line); box-shadow: none; }
+    html[data-theme^="sean"] .lb-side { background: var(--ss-bg); color: var(--ss-ink); }
+    html[data-theme^="sean"] .scene-tip { background: var(--ss-bg); border-color: var(--ss-line); color: var(--ss-ink); }
+
+    /* ---- 移动端顶栏 ---- */
+    html[data-theme^="sean"] #mTopBar { background: var(--ss-bg); border-bottom: 1px solid var(--ss-line); }
+    html[data-theme^="sean"] #mTopBar .m-logo {
+      width: 30px; height: 30px; border-radius: 8px;
+      background: var(--ss-action); color: #fff;
+      font-size: 16px; font-weight: 600; letter-spacing: -.3px;
+    }
+    html[data-theme^="sean"] #mTopBar .m-title { font-size: 15px; font-weight: 600; color: var(--ss-ink); }
+    html[data-theme^="sean"] #mTopBar .m-back,
+    html[data-theme^="sean"] #mTopBar .m-more { color: var(--ss-ink); }
+    html[data-theme="sean-dark"] #mMenu { background: var(--ss-bg); border-color: var(--ss-line); }
+
+    /* ---- 移动端 ---- */
+    @media (max-width: 1100px) {
+      html[data-theme^="sean"] .top-bar { padding: 0 32px; }
+      html[data-theme^="sean"] .main-content { padding: 20px 32px 56px; }
+    }
+    @media (max-width: 768px) {
+      html[data-theme^="sean"] .top-bar {
+        height: calc(var(--header-h) + env(safe-area-inset-top));
+        padding: env(safe-area-inset-top) 20px 0;
+      }
+      html[data-theme^="sean"] .page-layout { padding-top: calc(var(--header-h) + env(safe-area-inset-top)); }
+      html[data-theme^="sean"] .main-content { padding: 16px 20px calc(40px + env(safe-area-inset-bottom)); }
+      html[data-theme^="sean"] .nav-tab { min-height: 44px; height: 44px; }
+      html[data-theme^="sean"] .chip { min-height: 40px; }
+      html[data-theme^="sean"] .btn { min-height: 44px; }
+    }
   </style>
 </head>
 <body>
   <!-- 顶栏 -->
   <header class="top-bar">
     <div class="brand">
-      <div class="brand-logo">🏞️</div>
+      <div class="brand-logo" aria-hidden="true">S</div>
       <div class="brand-text">
-        <span class="brand-name">场景图生成工具</span>
+        <span class="brand-name">Sean<span class="brand-amp">&amp;</span>Suzy</span>
         <span class="brand-sub">SCENE IMAGE STUDIO</span>
       </div>
     </div>
@@ -1544,9 +1902,9 @@
       <div class="modal-overlay show" id="authOverlay">
         <div class="auth-card modal-card">
           <div class="auth-brand">
-            <div class="brand-logo">🏞️</div>
+            <div class="brand-logo" aria-hidden="true">S</div>
             <div class="auth-brand-txt">
-              <div class="auth-brand-name">场景图生成工具</div>
+              <div class="auth-brand-name">Sean<span class="brand-amp">&amp;</span>Suzy</div>
               <div class="auth-brand-sub">SCENE IMAGE STUDIO</div>
             </div>
           </div>
@@ -1616,7 +1974,7 @@
           <!-- 移动端顶栏 + 步骤条（≤1023px 显示） -->
           <header id="mTopBar">
             <button class="m-back" onclick="showTab('console')" aria-label="返回">←</button>
-            <div class="m-logo">🏞️</div>
+            <div class="m-logo" aria-hidden="true">S</div>
             <div class="m-title" id="mTitle">场景图片生成器</div>
             <button class="m-more" id="mMoreBtn" onclick="toggleMobileMenu()" aria-label="菜单">⋮</button>
           </header>
@@ -4161,25 +4519,23 @@ async function delRegCode(id){
 let pollTimer=null;
 function startPolling(){ /* 已废弃：多任务轮询由 startTaskPolling 按需启动 */ }
 
-/* ============ 主题切换：html[data-theme] = glass(默认液态) | clean(简洁) ============ */
+/* ============ 主题切换：html[data-theme] = sean(浅色) | sean-dark(深色) ============ */
 function themeNow(){
-  return document.documentElement.getAttribute("data-theme") === "clean" ? "clean" : "glass";
+  return document.documentElement.getAttribute("data-theme") === "sean-dark" ? "sean-dark" : "sean";
 }
 function toggleTheme(){
-  const next = themeNow() === "clean" ? "glass" : "clean";
-  if(next === "clean") document.documentElement.setAttribute("data-theme", "clean");
-  else document.documentElement.removeAttribute("data-theme");
+  const next = themeNow() === "sean-dark" ? "sean" : "sean-dark";
+  document.documentElement.setAttribute("data-theme", next);
   try { localStorage.setItem("bps_theme", next); } catch(e){}
   syncThemeBtn();
-  const msg = next === "clean" ? "已切换为简洁主题" : "已切换为默认玻璃主题";
-  showToast?.(msg);
+  showToast?.(next === "sean-dark" ? "已切换为深色模式" : "已切换为浅色模式");
 }
 function syncThemeBtn(){
   const btn = document.getElementById("themeToggle");
   if(!btn) return;
-  const clean = themeNow() === "clean";
-  btn.textContent = clean ? "🌙" : "☀️";
-  btn.title = clean ? "切换为默认玻璃主题" : "切换为简洁主题";
+  const dark = themeNow() === "sean-dark";
+  btn.textContent = dark ? "☀️" : "🌙";
+  btn.title = dark ? "切换到浅色模式" : "切换到深色模式";
   btn.setAttribute("aria-label", btn.title);
 }
 syncThemeBtn();
