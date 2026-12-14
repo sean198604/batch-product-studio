@@ -78,7 +78,7 @@ uvicorn main:app --host 0.0.0.0 --port 7021 --workers 1
 
 ### 登录
 
-![登录](docs/screenshots/login.png)
+已接入统一身份网关（sean-sso）：`*.seans.cc.cd` 一次登录全站通用，进入控制台无需再次输入账号；直连自建部署时仍支持应用内账号登录。
 
 ---
 
